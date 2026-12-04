@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Street Wear Gallery | Find Your Fit</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#151519;--muted:#a6a6ad;--white:#f5f5f5;--lime:#c7ff3d;--line:#29292f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body.modal-open{overflow:hidden}
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px;line-height:1.1}.logo span{color:var(--lime)}
+nav{display:flex;align-items:center;gap:8px}
+nav a{color:#ddd;text-decoration:none;padding:10px 12px;font-size:13px;text-transform:uppercase;letter-spacing:1px;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover,nav a:active{color:var(--lime)}
+.hero{max-width:1200px;margin:auto;padding:75px 5% 55px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:38px}
+.kicker{color:var(--lime);font-size:12px;letter-spacing:3px;font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,88px);line-height:.94;margin:18px 0;font-weight:900;letter-spacing:-3px}
+h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:var(--muted);max-width:480px;line-height:1.7;font-size:15px}
+.cta{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;background:var(--lime);color:#111;padding:14px 22px;min-height:48px;text-decoration:none;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.hero-art{height:420px;position:relative;overflow:hidden;background:#242429}
+.hero-art img{width:100%;height:100%;object-fit:cover;filter:grayscale(25%);display:block}
+.hero-tag{position:absolute;bottom:18px;left:18px;background:var(--lime);color:#111;padding:12px 15px;font-size:11px;font-weight:900;letter-spacing:1px}
+main{max-width:1200px;margin:auto;padding:20px 5% 80px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:35px 0 24px}
+h2{font-size:clamp(28px,5vw,34px);margin:0;letter-spacing:-1px}.sub{color:var(--muted);font-size:13px;margin-top:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+.filter{background:transparent;color:#ddd;border:1px solid var(--line);padding:11px 15px;min-height:44px;cursor:pointer;text-transform:uppercase;font-size:11px;letter-spacing:1px;font-family:inherit}
+.filter.active,.filter:hover{background:var(--lime);border-color:var(--lime);color:#111}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+@media(hover:hover){.card:hover{transform:translateY(-5px);border-color:#555}.card:hover .photo img{transform:scale(1.04)}}
+.photo{height:310px;position:relative;background:#242429;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+.tag{position:absolute;top:13px;left:13px;background:var(--lime);color:#111;padding:7px 9px;font-size:10px;font-weight:900;letter-spacing:1px}
+.info{padding:17px;display:flex;flex-direction:column;flex:1}.category{font-size:10px;color:var(--lime);text-transform:uppercase;letter-spacing:2px}
+.info h3{margin:8px 0;font-size:19px}.desc{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.price{font-weight:800;font-size:16px}.choose{background:var(--lime);color:#111;border:0;padding:12px 15px;min-height:44px;font-weight:900;font-size:11px;letter-spacing:1px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.choose:hover,.choose:active{background:#fff}
+.note{margin-top:35px;padding:18px;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:28px 5% calc(28px + env(safe-area-inset-bottom));text-align:center;color:#777;font-size:11px;letter-spacing:1px;line-height:1.6}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}.modal{width:min(460px,100%);background:#17171c;border:1px solid #393941;padding:27px;position:relative;max-height:90dvh;overflow-y:auto}
+.close{position:absolute;right:12px;top:10px;background:none;border:0;color:white;font-size:28px;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.modal h2{font-size:25px;margin:12px 0 8px;padding-right:36px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}
+.market-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.market{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:15px 10px;min-height:48px;background:#24242b;color:#fff;border:1px solid #3b3b44;font-size:12px;font-weight:800;letter-spacing:1px}
+.market:hover,.market:active{background:var(--lime);color:#111;border-color:var(--lime)}
+.small{font-size:11px!important;color:#888!important;margin-top:16px}
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding-top:46px;gap:28px}
+  .hero-art{height:330px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+@media(max-width:540px){
+  .nav{padding:10px 4%}
+  .logo{font-size:16px;letter-spacing:1px}
+  nav{gap:2px}
+  nav a{padding:10px 8px;font-size:11px}
+  .hero{padding:32px 4% 40px}
+  h1{letter-spacing:-2px;margin:14px 0}
+  .cta{width:100%}
+  .hero-art{height:260px}
+  .hero-tag{bottom:12px;left:12px;padding:9px 12px;font-size:10px}
+  main{padding:12px 4% 60px}
+  .section-head{align-items:start;flex-direction:column;margin:24px 0 18px}
+  .filters{gap:6px;margin-bottom:20px}
+  .filter{padding:10px 12px;font-size:10px}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .photo{height:340px}
+  .modal-bg{padding:0;align-items:flex-end}
+  .modal{width:100%;border-left:0;border-right:0;border-bottom:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .market-list{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+  .logo{font-size:14px}
+  nav a{font-size:10px;padding:10px 6px}
+  .photo{height:290px}
+}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">STREET WEAR <span>GALLERY.</span></div>
+  <nav><a href="#gallery">Gallery</a><a href="#about">About</a></nav>
+</div></header>
+<section class="hero">
+  <div>
+    <div class="kicker">Your style. Your rules.</div>
+    <h1>WEAR THE<br><em>STREET.</em></h1>
+    <p>Explore everyday streetwear essentials, discover your next fit, and choose your preferred marketplace when you're ready to shop.</p>
+    <a class="cta" href="#gallery">Explore the gallery ↘</a>
+  </div>
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85" alt="Streetwear clothing collection">
+    <div class="hero-tag">CURATED STREET STYLE / 001</div>
+  </div>
+</section>
+<main id="gallery">
+  <div class="section-head"><div><div class="kicker">The collection</div><h2>Find your fit.</h2><div class="sub">Choose a piece to see shopping options.</div></div></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">All pieces</button>
+    <button class="filter" data-filter="tops">Tops</button>
+    <button class="filter" data-filter="outerwear">Outerwear</button>
+    <button class="filter" data-filter="bottoms">Bottoms</button>
+    <button class="filter" data-filter="shoes">Shoes</button>
+    <button class="filter" data-filter="accessories">Accessories</button>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <div class="note" id="about"><strong style="color:#f5f5f5">A quick shopping reminder:</strong> Street Wear Gallery is a discovery catalog, not a marketplace. Search results can include different sellers, so check seller ratings, customer photo reviews, product details, return policies, and authenticity claims before ordering. Product photos are style references and may not represent an exact listing.</div>
+</main>
+<footer>STREET WEAR GALLERY © 2026 &nbsp; / &nbsp; FIND YOUR STYLE. OWN YOUR LOOK.</footer>
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="closeModal" aria-label="Close">&times;</button>
+    <div class="kicker">Choose your marketplace</div>
+    <h2 id="modalTitle">Where do you want to shop?</h2>
+    <p id="modalDesc">Select a platform to search for this style.</p>
+    <div class="market-list" id="marketList"></div>
+    <p class="small">You'll be redirected to marketplace search results. Street Wear Gallery does not verify individual sellers or process orders.</p>
+  </div>
+</div>
+<script>
+const products=[
+ {id:1,name:"Oversized Graphic Tee",category:"tops",label:"BESTSELLER",price:"₱250–₱600",desc:"Relaxed fit tee with a bold graphic look.",query:"oversized graphic streetwear t shirt",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85"},
+ {id:2,name:"Essential Pullover Hoodie",category:"outerwear",label:"DAILY ROTATION",price:"₱450–₱1,000",desc:"A laid-back layer for cool days and casual fits.",query:"oversized streetwear pullover hoodie",image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85"},
+ {id:3,name:"Baggy Cargo Pants",category:"bottoms",label:"STREET CLASSIC",price:"₱500–₱1,200",desc:"Utility-inspired pants with a loose silhouette.",query:"baggy cargo pants streetwear",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85"},
+ {id:4,name:"Varsity Style Jacket",category:"outerwear",label:"LAYER UP",price:"₱700–₱1,800",desc:"Sport-inspired outerwear for a standout outfit.",query:"streetwear varsity jacket",image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85"},
+ {id:5,name:"Classic Street Sneakers",category:"shoes",label:"ON THE MOVE",price:"₱900–₱2,500",desc:"Everyday sneaker style to finish your fit.",query:"classic streetwear sneakers",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"},
+ {id:6,name:"Crossbody Utility Bag",category:"accessories",label:"FINAL TOUCH",price:"₱250–₱700",desc:"A practical accessory with a clean street look.",query:"streetwear crossbody sling bag",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85"}
+];
+products[2].image="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85";
+products[4].image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85";
+const grid=document.getElementById('productGrid');
+const modalBg=document.getElementById('modalBg');
+const platforms=[
+ {name:"SHOPEE",url:q=>"https://shopee.ph/search?keyword="+encodeURIComponent(q)},
+ {name:"TIKTOK SHOP",url:q=>"https://www.tiktok.com/shop/search?q="+encodeURIComponent(q)},
+ {name:"LAZADA",url:q=>"https://www.lazada.com.ph/catalog/?q="+encodeURIComponent(q)},
+ {name:"ZALORA",url:q=>"https://www.zalora.com.ph/catalog/?q="+encodeURIComponent(q)}
+];
+function render(filter="all"){
+ grid.innerHTML="";
+ products.filter(p=>filter==="all"||p.category===filter).forEach(p=>{
+  const card=document.createElement('article');card.className="card";
+  card.innerHTML=`<div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="tag">${p.label}</span></div>
+   <div class="info"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div>
+   <div class="bottom"><span class="price">${p.price}</span><button class="choose" type="button">SHOP NOW ↗</button></div></div>`;
+  card.querySelector('button').addEventListener('click',()=>openShop(p));grid.appendChild(card);
+ });
+}
+function openShop(p){
+ document.getElementById('modalTitle').textContent=p.name;
+ document.getElementById('modalDesc').textContent="Choose where to search for: "+p.query;
+ const list=document.getElementById('marketList');list.innerHTML="";
+ platforms.forEach(m=>{const a=document.createElement('a');a.className='market';a.href=m.url(p.query);a.target='_blank';a.rel='noopener noreferrer';a.textContent=m.name+" ↗";list.appendChild(a)});
+ modalBg.classList.add('show');
+ document.body.classList.add('modal-open');
+}
+function closeShop(){
+ modalBg.classList.remove('show');
+ document.body.classList.remove('modal-open');
+}
+document.getElementById('closeModal').onclick=closeShop;
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeShop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalBg.classList.contains('show'))closeShop()});
+document.getElementById('filters').addEventListener('click',e=>{
+ if(!e.target.matches('button[data-filter]'))return;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');render(e.target.dataset.filter);
+});
+render();
+</script>
+</body>
+</html>
